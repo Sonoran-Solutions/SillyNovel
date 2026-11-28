@@ -16,18 +16,18 @@ Automated checks actually run: reproduced on 2026-11-28 from 4fe65a7:
   git diff --quiet 5518a51 4fe65a7 -- src index.js style.css manifest.json plugins (exit 0, runtime byte-identical)
   git diff --quiet 69dc4cb 4fe65a7 -- src tests index.js style.css manifest.json plugins (exit 0, runtime and tests byte-identical)
   python3 tests/probes/dyl60/validate.py docs/evidence/m3-3-c/campaign (PASS, 152 frozen inputs, Node 521, storage 283, browser 157, eight native campaigns, 84 native inventory files, 119 artifact hashes)
-  python3 tests/probes/dyl60/check-discovery.py (PASS, 18/6/1, Gate C probe unregistered per PR D Choice 1)
+  python3 tests/probes/dyl60/check-discovery.py (PASS, 18/6/1; gate-c.test.mjs stays unregistered per PR D Choice 1, which remains an unreviewed proposal)
   node --test --test-isolation=none tests/probes/m3-gate-c/gate-c.test.mjs (PASS, 19/19)
   (cd docs/evidence/m3-3-d/proof && sha256sum -c SHA256SUMS) (PASS, all five OK)
   The campaign ran on 5518a512114183f70264deb68e65387721f79515. The automated demo.mjs --proof-loopback ran on 69dc4cb73398691067e39881425810279d246679. Both runs are reused by SHA on 4fe65a7.
 Owner feedback (verbatim or clearly attributed, non-sensitive only): NOT_RUN
 Owner verdict: NOT_RUN
 Remaining blockers: owner host choice and, for the regular install, authorization for a DYL-58 database backup and schema-v3 plugin upgrade. The real-backend session, read-only capture and verdict await separate owner authorization.
-Known limitations: synthetic coverage only. Physical gates NOT_TESTED. A real-provider policy refusal is NOT_TESTED (J7).
+Known limitations: synthetic coverage only. Physical gates NOT_TESTED. A real-provider policy refusal is NOT_TESTED (J7). PR D's twelve implementation choices remain unreviewed proposals.
 Evidence locations: docs/evidence/m3-3-c/campaign/ and docs/evidence/m3-3-d/proof/
 
 --- Authorizations (DECISIONS entries) ---
-Frozen Gate C candidate: Dylan approved the freeze sequence on 2026-11-28 (America/Phoenix). See “Gate C candidate frozen; Choice 12 adopted; PR #90 superseded — 2026-11-28” in DECISIONS.md.
+Frozen Gate C candidate: Dylan directed "go straight into gate c" on 2026-11-28 (America/Phoenix), recorded as freezing main 4fe65a7 on reused evidence (confirmed by merging the freeze PR). See “Gate C candidate frozen; Choice 12 adopted; PR #90 superseded — 2026-11-28” in DECISIONS.md.
 Owner's Gate C session (real backend): NOT_RUN
 Read-only capture on the owner's install (capture.mjs), owner's word recorded first: NOT_RUN
 
@@ -42,7 +42,7 @@ Seed policy (fixed / random), as the owner set it in the host: NOT_RUN
 ComfyUI embeds its prompt metadata in saved PNGs (observed by capture): NOT_RUN
 
 --- Hard gates, synthetic (reused by SHA) ---
-Campaign evidence location and SHA: docs/evidence/m3-3-c/campaign/ on 5518a512114183f70264deb68e65387721f79515, reused by SHA (see runtime diff above, frozen inputs verified by validate.py). artifacts.json SHA-256 d3dfbe71567013e9fa28a31d638623614181bfd99ce9e69c38fe6d51d1b5a082. Package SHA-256 over sorted per-file hashes 1f9a90b2b9193d9e66fcb0cc246a97d5e52df054109a468092fff8d290b7b840.
+Campaign evidence location and SHA: docs/evidence/m3-3-c/campaign/ on 5518a512114183f70264deb68e65387721f79515, reused by SHA (see runtime diff above, frozen inputs verified by validate.py). artifacts.json SHA-256 d3dfbe71567013e9fa28a31d638623614181bfd99ce9e69c38fe6d51d1b5a082. Package SHA-256 over sorted per-file hashes (find docs/evidence/m3-3-c/campaign -type f | LC_ALL=C sort | xargs sha256sum | sha256sum, Gate B recipe): 4cb377fac34715d6f36b720303f3bf44fa06bf9b2a2dfc5651d32113a239e928.
 Synthetic demo observations file and SHA-256: docs/evidence/m3-3-d/proof/observations.json, 73c72ee6ccc2a5c738e055b66c5e7ac2acc20b2a98db83ea401b82b9b78bce4e. Proof ran on 69dc4cb73398691067e39881425810279d246679 and is reused by SHA (see runtime and test diff above).
 One eligible request never becomes duplicate jobs (campaign J, M, N and proof cancelled-or-stale reload): PASS. 12 Submit clicks = 12 /prompt = 12 ledger rows. noDuplicateJobs: true, unresolved: 0.
 A late image never replaces a newer scene (campaign D, G, M, N and proof timeout and cancelled-or-stale): PASS. Late results stayed stale and the newer scene was kept.

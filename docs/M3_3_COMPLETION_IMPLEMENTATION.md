@@ -8,6 +8,8 @@
 
 **PR D merged — 2026-11-12.** [#96](https://github.com/Sonoran-Solutions/SillyNovel/pull/96) merged as `cfffa48` (frozen code `69dc4cb`, record and evidence `5ef1b91`) on the owner's word (“Merge 96”), after the Codex terra senior review's sixth round returned MERGE WITH NITS and the nit was fixed. Tests and docs only; PR C's campaign on `5518a51` stands by SHA. Choice 12 and PR D's twelve choices remain implementation choices for owner review, not owner rulings. The frozen Gate C candidate, the owner's Gate C session and verdict, and the PR 90 real-backend run each need their own word. Gate C NOT_RUN.
 
+**Gate C candidate frozen and Choice 12 adopted — 2026-11-28.** On the owner's direction ([DECISIONS](DECISIONS.md#gate-c-candidate-frozen-choice-12-adopted-pr-90-superseded--2026-11-28)), PR #97 merged at `4fe65a7`, PR C Choice 12 (holder-only `imported`) is now adopted as an owner ruling (superseding the "not an owner ruling" wording below), PR #90 is closed as superseded into Gate C's real-backend session, and `4fe65a7` is frozen as the Gate C candidate on reused evidence. PR D's twelve implementation choices remain unreviewed proposals. Gate C NOT_RUN.
+
 **PR D candidate — 2026-11-11.** Gate C readiness on the owner's [go-ahead](DECISIONS.md#owner-go-ahead--m33-pr-d-gate-c-readiness--2026-11-11); see [PR D](#pr-d--gate-c-readiness). Tests and docs only. Gate C NOT_RUN.
 
 ## PR A — request-module changes and the host image-folder probe

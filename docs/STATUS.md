@@ -4,7 +4,7 @@
 
 PR #97 merged, Dylan adopted M3.3 PR C Choice 12, and PR #90 closed as superseded into Gate C's real-backend session. Main `4fe65a7` is frozen on reused evidence from the PR C campaign (`5518a51`) and PR D's synthetic loopback proof (`69dc4cb`), with byte identity verified for the applicable runtime and test files. Any runtime change makes a new candidate. [Owner decision](DECISIONS.md#gate-c-candidate-frozen-choice-12-adopted-pr-90-superseded--2026-11-28)
 
-The [Gate C record](evidence/gate-c/record.md) is started. Next, the owner chooses the host. The regular install requires owner authorization for a DYL-58 database backup and schema-v3 storage plugin upgrade before use. A disposable host is also an option. The real-backend session, read-only `capture.mjs` run, and verdict each require their own recorded owner authorization. Gate C `NOT_RUN`.
+The [Gate C record](evidence/gate-c/record.md) is started. PR D's twelve implementation choices remain unreviewed proposals. Next, the owner chooses the host. The regular install requires owner authorization for a DYL-58 database backup and schema-v3 storage plugin upgrade before use. A disposable host is also an option. The real-backend session, read-only `capture.mjs` run, and verdict each require their own recorded owner authorization. Gate C `NOT_RUN`.
 
 ## M3.3 PR D merged — 2026-11-12
 
