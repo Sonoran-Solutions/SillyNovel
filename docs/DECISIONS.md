@@ -1,5 +1,35 @@
 # Decision register
 
+## Gate C candidate frozen; Choice 12 adopted; PR #90 superseded — 2026-11-28
+
+**Approving owner: Dylan. Date: 2026-11-28, America/Phoenix. Status: APPROVED.** Dylan said, “Go ahead and do this "Should we merge PR #97, adopt PR C Choice 12, and supersede PR #90 into Gate C?" then use /orchestrator to go straight into gate c”.
+
+- [PR #97](https://github.com/Sonoran-Solutions/SillyNovel/pull/97) (M3.3 PR D merged notes, DYL-215) merged to main at `4fe65a7ea5fae957859b63b9a0b01a392f98fb90`.
+- [PR #90](https://github.com/Sonoran-Solutions/SillyNovel/pull/90) closed as superseded. Its M3.2 real-backend run moves into Gate C's real-backend session on the frozen M3.3 candidate. That session is `NOT_RUN`.
+- M3.3 PR C Choice 12 is adopted as an owner ruling. In [image-ledger.mjs](../plugins/sillynovel-storage/image-ledger.mjs), only the current open session's lease holder can transition a `candidate` or `reconciled` job to `imported` (`409 LEASE_LOST` otherwise). Any of the owner's tabs can transition a job to `discarded`. [PR C implementation choices](M3_3_COMPLETION_IMPLEMENTATION.md#implementation-choices-for-owner-review-2)
+- **Gate C is frozen at main `4fe65a7ea5fae957859b63b9a0b01a392f98fb90`.** The tested revisions are PR C's [campaign](evidence/m3-3-c/campaign/) at `5518a512114183f70264deb68e65387721f79515` and PR D's [synthetic loopback proof](evidence/m3-3-d/proof/observations.json) at `69dc4cb73398691067e39881425810279d246679`. The current candidate reuses both by SHA.
+
+Checks reproduced on `4fe65a7` on 2026-11-28:
+
+- `git diff --quiet 5518a51 4fe65a7 -- src index.js style.css manifest.json plugins` exited 0 with an empty diff. Runtime is byte-identical to the PR C campaign revision.
+- `git diff --quiet 69dc4cb 4fe65a7 -- src tests index.js style.css manifest.json plugins` exited 0 with an empty diff. Runtime and tests are byte-identical to the PR D proof revision.
+- `python3 tests/probes/dyl60/validate.py docs/evidence/m3-3-c/campaign` PASS. The package for `5518a512114183f70264deb68e65387721f79515` verifies 152 frozen inputs, Node 521, storage 283, browser 157, eight native campaigns (stage-library-migration 25, expressions 16, groups 22, recovery 17, cleanup 21, native-integrity-branches 18, director 60, image-route 14), 84 native inventory files and 119 artifact hashes. Physical gates are `NOT_TESTED` and owner gates are `NOT_RUN`. [artifacts.json](evidence/m3-3-c/campaign/artifacts.json) SHA-256 `d3dfbe71567013e9fa28a31d638623614181bfd99ce9e69c38fe6d51d1b5a082`. Package SHA-256 over sorted per-file hashes `1f9a90b2b9193d9e66fcb0cc246a97d5e52df054109a468092fff8d290b7b840`.
+- `python3 tests/probes/dyl60/check-discovery.py` PASS (18/6/1). Under PR D Choice 1, `tests/probes/m3-gate-c/gate-c.test.mjs` stays unregistered to preserve the PR C frozen inputs.
+- `node --test --test-isolation=none tests/probes/m3-gate-c/gate-c.test.mjs` PASS (19/19).
+- `(cd docs/evidence/m3-3-d/proof && sha256sum -c SHA256SUMS)` PASS (all five OK). [SHA256SUMS](evidence/m3-3-d/proof/SHA256SUMS)
+
+| PR D proof file | SHA-256 |
+| --- | --- |
+| `observations.json` | `73c72ee6ccc2a5c738e055b66c5e7ac2acc20b2a98db83ea401b82b9b78bce4e` |
+| `capture.json` | `2ef2ba8b2722f3d4d61e89cead821648acb98e0c69d8a96181c8bde02ea7bd16` |
+| `console.log` | `105211ef0290a4ad84dc58137a004472eaa7dea6a19c540eaa1e186b3c9fb94b` |
+| `ledger-inspect.json` | `65b4a1fcccc36e7013155966505ec1bdc28f90b7865c48e8fb2b13f3477d5275` |
+| `window.txt` | `dd8bf00793692749d496bf77515a429227d1fc15edc5fe97f028e40769a2c5ca` |
+
+The 2026-11-28 read-only code inspection of the owner's regular install (`/home/dq/SillyTavern`, release 1.18.0 `8172dcd0ee672d3cd9a5e5f7af134f91a45cd2b8`) confirmed the extension symlink points to `/home/dq/Projects/SillyNovel`. The installed storage plugin at `/home/dq/SillyTavern/plugins/sillynovel-storage` is still schema v2. It lacks `image-ledger.mjs` and differs from the candidate in `database-schema.mjs`, `index.mjs`, `store.mjs`, `recovery.mjs` and `tools/recovery.mjs`. The inspection covered code only. Before a real session, the owner must choose the host and authorize the DYL-58 database backup and schema-v3 plugin upgrade if using the regular install, or choose a disposable host.
+
+**Any runtime change makes a new candidate.** The real-session host and any backup and plugin upgrade, the owner's real-backend Gate C session, the read-only `capture.mjs` run on the owner's install, and the Gate C verdict each require separate recorded owner authorization. The candidate and synthetic hard gates are recorded in the [Gate C record](evidence/gate-c/record.md). **Gate C `NOT_RUN`.** Older entries below are historical.
+
 ## Owner go-ahead — M3.3 PR D Gate C readiness — 2026-11-11
 
 **Approving owner: Dylan. Date: 2026-11-11, America/Phoenix. Status: APPROVED (go-ahead for PR D only).** After PR C was merged ([#94](https://github.com/Sonoran-Solutions/SillyNovel/pull/94), `3cd3056`; frozen runtime `5518a51`; docs [#95](https://github.com/Sonoran-Solutions/SillyNovel/pull/95), `c6f421d`), the owner said “Go ahead and orchestrate D”. This is the per-PR go-ahead [J9](DECISIONS.md#owner-rulings-j1j9--m33-completion--2026-11-08) requires; it adds no ruling. PR D is the Gate C readiness slice of [plan section 7](M3_3_COMPLETION_PLAN.md#7-proposed-testing-rows-and-pr-boundaries): a record template, fixture scripts for the seven demonstrations, and docs. Tests and docs only; the runtime stays byte-identical to PR C's, whose campaign is reused by SHA. **These words do not authorize a Gate C session, any request to a real backend, the M3.2 real-backend run (PR 90), or any merge.** They do not adopt PR C's [choice 12](M3_3_COMPLETION_IMPLEMENTATION.md#implementation-choices-for-owner-review-2) (only the current lease holder records `imported`), which stays a proposal for owner review. The frozen Gate C candidate, the owner's session, the read-only capture on the owner's install, and the verdict each need their own recorded step. Tracked by [DYL-215](https://linear.app/devils17/issue/DYL-215/sillynovel-m33-complete-the-first-image-route-for-gate-c-ledger-lease). Gate C NOT_RUN. Older entries below are historical.
