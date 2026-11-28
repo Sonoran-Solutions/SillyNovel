@@ -1,5 +1,11 @@
 # Verification and acceptance
 
+## Gate C candidate frozen on reused evidence — 2026-11-28
+
+The owner froze main `4fe65a7`. The [PR C campaign](evidence/m3-3-c/campaign/) ran on `5518a51`, whose runtime is byte-identical to the candidate. The [PR D loopback proof](evidence/m3-3-d/proof/observations.json) ran on `69dc4cb`, whose runtime and tests are byte-identical to the candidate. Both runs are reused by SHA. Campaign validation, discovery (18/6/1), the focused Gate C Node tests (19/19), and proof checksums (5/5) reproduced PASS on `4fe65a7`. [Freeze checks](DECISIONS.md#gate-c-candidate-frozen-choice-12-adopted-pr-90-superseded--2026-11-28)
+
+The [Gate C record](evidence/gate-c/record.md) holds the synthetic hard-gate results. The owner's headed synthetic walkthrough, real-backend session, read-only capture and verdict are `NOT_RUN`. Real-provider policy refusal is `NOT_TESTED` (J7). Gate C `NOT_RUN`.
+
 ## M3.3 PR D candidate — Gate C record template and demonstration scripts — 2026-11-11
 
 No runtime change: `git diff --quiet 5518a51 HEAD -- src index.js style.css manifest.json plugins` is empty and no existing test file changes. PR C's campaign therefore stands for T74–T83 by SHA (tested revision `5518a51`), and `validate.py docs/evidence/m3-3-c/campaign` passes on this head. New and unregistered (discovery stays 18/6/1): `tests/probes/m3-gate-c/gate-c.test.mjs`, 19/19. One loopback proof of `demo.mjs` on the disposable pinned 1.19.0 host, on `69dc4cb` (after all five rounds of the terra review's fixes): PASS. It covers the guard's tamper check, all seven demonstrations matching their expected changes, 12 Submit clicks = 12 `/prompt` = 12 ledger rows, canonical files unchanged, and the capture pipeline on its own synthetic data (the failed first run on `50e9b57` is retained). It is SYNTHETIC; it adds the on-page 120 s timeout with a late image, a reply during a held job, a newer scene during a held job, and a usage limit surviving a reload. The [Gate C record template](GATE_C_RECORD_TEMPLATE.md) is linked from section 6. Row text changes only at merge; T80 stays NOT_RUN in the matrix. Real halves NOT_RUN; a real-provider refusal NOT_TESTED (J7). [Record](M3_3_COMPLETION_IMPLEMENTATION.md#pr-d--gate-c-readiness). Gate C NOT_RUN.

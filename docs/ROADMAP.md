@@ -1,5 +1,9 @@
 # Staged implementation roadmap
 
+## Gate C candidate frozen — 2026-11-28
+
+Main `4fe65a7` is the frozen candidate for [Gate C](#gate-c--image-workflow), on reused, byte-identical PR C campaign and PR D synthetic proof evidence. The host choice, including a DYL-58 backup and schema-v3 plugin upgrade if the owner chooses the regular install, comes first. The real-backend session, read-only capture and verdict each wait on their own authorization. Gate C `NOT_RUN`. [Owner decision](DECISIONS.md#gate-c-candidate-frozen-choice-12-adopted-pr-90-superseded--2026-11-28)
+
 ## M3.3 PR D go-ahead and candidate — 2026-11-11
 
 PR C is merged (`3cd3056`). The owner's [go-ahead](DECISIONS.md#owner-go-ahead--m33-pr-d-gate-c-readiness--2026-11-11) starts PR D, the last M3.3 slice: the [Gate C record template](GATE_C_RECORD_TEMPLATE.md), synthetic scripts for the seven demonstrations, and a read-only capture for the owner's real session. The candidate is a [draft PR](M3_3_COMPLETION_IMPLEMENTATION.md#pr-d--gate-c-readiness), tests and docs only. The frozen Gate C candidate, the owner's session and the verdict each need their own authorization. Gate C NOT_RUN.
